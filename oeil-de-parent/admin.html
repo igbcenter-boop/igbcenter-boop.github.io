@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Œil de Parent by ProCampus : nouvelle adresse</title>
+<meta name="robots" content="noindex">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1C2675;color:#fff;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;padding:1.5rem;box-sizing:border-box}
+a{color:#FFD58A;font-weight:700}
+</style>
+</head>
+<body>
+<div><h1 style="font-size:1.3rem">L'espace admin a une nouvelle adresse</h1>
+<p><a id="go" href="https://oeildeparent.github.io/admin.html">Ouvrir oeildeparent.github.io/admin.html</a></p></div>
+<script>
+(function () {
+var url = "https://oeildeparent.github.io/admin.html";
+var re = /^(odp_admin_|pc_cm2_registre)/;
+var data = {}, n = 0;
+try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (re.test(k)) { data[k] = localStorage.getItem(k); n++; } } } catch (e) {}
+if (n) {
+var bytes = new TextEncoder().encode(JSON.stringify(data)), bin = "";
+for (var j = 0; j < bytes.length; j += 8192) bin += String.fromCharCode.apply(null, bytes.subarray(j, j + 8192));
+url += "#import=" + btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+document.getElementById("go").href = url;
+setTimeout(function () { location.replace(url); }, 600);
+})();
+</script>
+</body>
+</html>
